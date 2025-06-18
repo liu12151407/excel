@@ -461,7 +461,9 @@ class Parser {
 
           var numFormat = _excel._numFormats.getByNumFmtId(numFmtId);
           if (numFormat == null) {
-            assert(false, 'missing numFmt for $numFmtId');
+            // assert(false, 'missing numFmt for $numFmtId');
+            // 记录警告而非抛出异常
+            print('Warning: Missing numFmt for $numFmtId');
             numFormat = NumFormat.standard_0;
           }
 
